@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Subhash Milk Samiti</title>
+<meta name="claude:search" content="Website for Subhash Dudh Samiti, a milk and dairy products shop. Visitors can see milk, curd, paneer, ghee and other items in Hindi and find contact details.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfdff;--ink:#10233f;--blue:#1456a8;--on:#fff;--ghee:#f5b92e;--line:#cfdded;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a2e;--ink:#eaf2fc;--blue:#1b62b8;--line:#2b405e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a2e;--ink:#eaf2fc;--blue:#1b62b8;--line:#2b405e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Hind,sans-serif}
+h1,h2{font-family:"Baloo 2",Hind,sans-serif;line-height:1.2;margin:0 0 12px}
+header{background:var(--blue);color:var(--on);padding:48px 20px 56px;border-radius:0 0 50% 50%/0 0 36px 36px}
+.w{max-width:760px;margin:auto}
+h1{font-size:clamp(2.3rem,9vw,4rem);font-weight:800}
+.b{display:inline-block;background:var(--ghee);color:#10233f;font-weight:600;padding:10px 22px;border-radius:30px;text-decoration:none}
+section{padding:36px 20px 0}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+li b{font:800 1.35rem "Baloo 2",Hind,sans-serif}
+li span{text-align:right}
+li input{max-width:110px}
+.r input{width:110px!important}
+button.b{border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+footer{padding:36px 20px}
+label{display:block;margin:12px 0}
+input[type=text],input[type=number]{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>सुभाष दूध समिति</h1>
+<p>Subhash Dudh Samiti: सती स्थान, शासन, हसनपुर, समस्तीपुर</p>
+<a class="b" href="#order">ऑर्डर कैसे करें</a>
+</div></header>
+<section><div class="w">
+<h2>हमारे सामान और भाव</h2>
+<p>जितना चाहिए, उसकी मात्रा लिखें।</p>
+<ul id="list"></ul>
+</div></section>
+<section id="order"><div class="w">
+<h2>ऑर्डर</h2>
+<label><input type="radio" name="d" value="0" checked> दुकान से खुद ले जाऊँगा</label>
+<label><input type="radio" name="d" value="20"> घर तक, 2 किमी तक <span class="c">(₹20)</span></label>
+<label><input type="radio" name="d" value="40"> घर तक, 2 से 4 किमी <span class="c">(₹40)</span></label>
+<p id="free"></p>
+<label id="ab" hidden>घर का पता<input type="text" id="addr"></label>
+<p id="sum" aria-live="polite"></p>
+<a class="b" id="send" target="_blank" rel="noopener" href="https://wa.me/">WhatsApp पर ऑर्डर भेजें</a>
+<p><strong>मोबाइल:</strong> <a href="tel:+916202118811" style="color:inherit">6202118811</a>, <a href="tel:+918398899621" style="color:inherit">8398899621</a></p>
+<p><strong>पता:</strong> सती स्थान, शासन, हसनपुर, समस्तीपुर<br>4 किमी से दूर या बड़े ऑर्डर के लिए पहले बात करें।</p>
+<details id="admin" hidden><summary>मालिक के लिए: भाव और डिलीवरी बदलें</summary>
+<div id="rates"></div>
+<label><input type="checkbox" id="on"> डिलीवरी चार्ज चालू करें (बंद रहने पर डिलीवरी फ्री)</label>
+<button class="b" id="save" disabled>भाव सेव करें</button>
+<p id="msg" aria-live="polite"></p>
+</details>
+</div></section>
+<footer><div class="w">© 2026 सुभाष दूध समिति</div></footer>
+<script>
+const PHONE="916202118811";
+const items=[["milk","🥛 दूध","लीटर"],["dahi","🥣 दही","किलो"],["paneer","🧀 पनीर","किलो"],["ghee","🫙 घी","किलो"],["butter","🧈 मक्खन","किलो"],["lassi","🥤 लस्सी / छाछ","लीटर"],["khoya","🍮 खोया / मिठाई","किलो"]];
+const $=i=>document.getElementById(i);
+let cfg={rates:{},on:false};
+for(const [k,n,u] of items){
+ $("list").insertAdjacentHTML("beforeend",`<li><div><b>${n}</b><div id="p_${k}"></div></div><input type="number" min="0" step="0.25" id="q_${k}" aria-label="${n} (${u})" placeholder="${u}"></li>`);
+ $("rates").insertAdjacentHTML("beforeend",`<label class="r">${n}, ₹ प्रति ${u} <input type="number" min="0" id="r_${k}"></label>`);
+}
+function upd(){
+ let total=0,ask=false,lines=[];
+ for(const [k,n,u] of items){
+  const r=Number(cfg.rates[k])||0,q=Number($("q_"+k).value)||0;
+  $("p_"+k).textContent=r?"₹"+r+" प्रति "+u:"भाव पूछें";
+  if(q>0){lines.push(n+": "+q+" "+u);if(r)total+=r*q;else ask=true;}
+ }
+ const d=Number(document.querySelector("[name=d]:checked").value),fee=cfg.on?d:0;
+ $("ab").hidden=!d;
+ $("free").textContent=cfg.on?"":"अभी कुछ दिनों के लिए घर तक डिलीवरी फ्री है।";
+ document.querySelectorAll(".c").forEach(e=>e.style.textDecoration=cfg.on?"none":"line-through");
+ const sum="सामान: ₹"+Math.round(total)+", डिलीवरी: "+(fee?"₹"+fee:"फ्री")+", कुल: ₹"+Math.round(total+fee)+(ask?" (बिना भाव वाले सामान का दाम अलग)":"");
+ $("sum").textContent=sum;
+ $("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("ऑर्डर:\n"+lines.join("\n")+"\n"+(d?"घर पर डिलीवरी ("+(d==20?"2 किमी तक":"2 से 4 किमी")+"), पता: "+$("addr").value:"दुकान से लेंगे")+"\n"+sum);
+}
+document.addEventListener("input",upd);
+document.addEventListener("change",upd);
+upd();
+(async()=>{
+ const db=window.claude&&await window.claude.use("db");
+ if(!db)return;
+ const ref=db.doc("shop/config");
+ $("admin").hidden=false;
+ let filled=false;
+ ref.onSnapshot(snap=>{
+  if(!snap.exists&&snap.metadata&&snap.metadata.fromCache)return;
+  if(snap.exists){const v=snap.data();cfg={rates:{...v.rates},on:!!v.on};}
+  if(!filled){filled=true;for(const [k] of items)$("r_"+k).value=cfg.rates[k]||"";$("on").checked=cfg.on;$("save").disabled=false;}
+  upd();
+ });
+ $("save").onclick=async()=>{
+  const rates={};for(const [k] of items)rates[k]=Number($("r_"+k).value)||0;
+  try{await ref.set({rates,on:$("on").checked});$("msg").textContent="सेव हो गया।";}
+  catch(e){$("msg").textContent="सेव नहीं हुआ। सिर्फ़ मालिक भाव बदल सकते हैं।";}
+ };
+})();
+</script>
+</body>
+</html>
