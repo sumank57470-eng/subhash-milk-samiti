@@ -38,7 +38,7 @@ input[type=text],input[type=number]{width:100%;font:inherit;padding:10px;border:
 </div></header>
 <section><div class="w">
 <h2>हमारे सामान और भाव</h2>
-<p>जितना चाहिए, उसकी मात्रा लिखें।</p>
+<p>जितना चाहिए, उसकी मात्रा लिखें। भाव बदल सकते हैं, ऑर्डर के समय पक्का कर लें।</p>
 <ul id="list"></ul>
 </div></section>
 <section id="order"><div class="w">
@@ -64,7 +64,7 @@ input[type=text],input[type=number]{width:100%;font:inherit;padding:10px;border:
 const PHONE="916202118811";
 const items=[["milk","🥛 दूध","लीटर"],["dahi","🥣 दही","किलो"],["paneer","🧀 पनीर","किलो"],["ghee","🫙 घी","किलो"],["butter","🧈 मक्खन","किलो"],["lassi","🥤 लस्सी / छाछ","लीटर"],["khoya","🍮 खोया / मिठाई","किलो"]];
 const $=i=>document.getElementById(i);
-let cfg={rates:{},on:false};
+let cfg={rates:{milk:70,dahi:90,paneer:410,ghee:710},on:false};
 for(const [k,n,u] of items){
  $("list").insertAdjacentHTML("beforeend",`<li><div><b>${n}</b><div id="p_${k}"></div></div><input type="number" min="0" step="0.25" id="q_${k}" aria-label="${n} (${u})" placeholder="${u}"></li>`);
  $("rates").insertAdjacentHTML("beforeend",`<label class="r">${n}, ₹ प्रति ${u} <input type="number" min="0" id="r_${k}"></label>`);
@@ -73,14 +73,15 @@ function upd(){
  let total=0,ask=false,lines=[];
  for(const [k,n,u] of items){
   const r=Number(cfg.rates[k])||0,q=Number($("q_"+k).value)||0;
-  $("p_"+k).textContent=r?"₹"+r+" प्रति "+u:"भाव पूछें";
+  $("p_"+k).textContent=r?"₹"+r+" प्रति "+u:"भाव दुकान से पूछें";
   if(q>0){lines.push(n+": "+q+" "+u);if(r)total+=r*q;else ask=true;}
  }
  const d=Number(document.querySelector("[name=d]:checked").value),fee=cfg.on?d:0;
  $("ab").hidden=!d;
  $("free").textContent=cfg.on?"":"अभी कुछ दिनों के लिए घर तक डिलीवरी फ्री है।";
  document.querySelectorAll(".c").forEach(e=>e.style.textDecoration=cfg.on?"none":"line-through");
- const sum="सामान: ₹"+Math.round(total)+", डिलीवरी: "+(fee?"₹"+fee:"फ्री")+", कुल: ₹"+Math.round(total+fee)+(ask?" (बिना भाव वाले सामान का दाम अलग)":"");
+ const dl="डिलीवरी: "+(fee?"₹"+fee:"फ्री");
+ const sum=!lines.length?dl:ask?"सामान: "+(total?"₹"+Math.round(total)+" और बाकी का ":"")+"भाव दुकान से पूछें, "+dl:"सामान: ₹"+Math.round(total)+", "+dl+", कुल: ₹"+Math.round(total+fee);
  $("sum").textContent=sum;
  $("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("ऑर्डर:\n"+lines.join("\n")+"\n"+(d?"घर पर डिलीवरी ("+(d==20?"2 किमी तक":"2 से 4 किमी")+"), पता: "+$("addr").value:"दुकान से लेंगे")+"\n"+sum);
 }
